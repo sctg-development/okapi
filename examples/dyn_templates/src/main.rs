@@ -42,7 +42,7 @@ async fn main() {
                 ..Default::default()
             }),
         )
-        .attach(Template::fairing())
+        .attach(rocket_dyn_templates::Templating::new())
         .launch()
         .await;
     match launch_result {
@@ -76,7 +76,7 @@ mod tests {
     async fn server_provides_openapi_json_and_matches_routes() {
         let rocket = rocket::build()
             .mount("/", openapi_get_routes![get_page])
-            .attach(Template::fairing());
+            .attach(rocket_dyn_templates::Templating::new());
         let client = Client::tracked(rocket).await.expect("client");
         let spec = fetch_openapi_spec(&client, "/openapi.json").await;
         assert!(spec["paths"]

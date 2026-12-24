@@ -163,7 +163,7 @@ macro_rules! mount_endpoints_and_merged_docs {
         let mut openapi_list: Vec<(_, rocket_okapi::okapi::openapi3::OpenApi)> = Vec::new();
         $({
             let (routes, openapi) = $route_and_docs;
-            $rocket_builder = $rocket_builder.mount(format!("{}{}", base_path, $path), routes);
+            $rocket_builder = $rocket_builder.mount(&format!("{}{}", base_path.trim_end_matches('/'), $path), routes);
             openapi_list.push(($path, openapi));
         })*
         // Combine all OpenApi documentation into one struct.
@@ -173,7 +173,7 @@ macro_rules! mount_endpoints_and_merged_docs {
         };
         // Add OpenApi route
         $rocket_builder = $rocket_builder.mount(
-            $base_path,
+            &base_path,
             vec![rocket_okapi::get_openapi_route(
                 openapi_docs,
                 &$openapi_settings,
