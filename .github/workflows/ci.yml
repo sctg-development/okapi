@@ -12,10 +12,10 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - name: Rustup toolchain to 1.91.1
+      - name: Rustup toolchain to 1.95.0
         shell: bash
         run: |
-          rustup default 1.91.1
+          rustup default 1.95.0
           rustup component add clippy rustfmt
       - name: Cache cargo registry
         uses: actions/cache@v3
